@@ -25,7 +25,7 @@
       <section class="page-heading">
         <div>
           <h1>Tìm điểm cách đều</h1>
-          <p class="page-intro">Nhập độ dài các cạnh để xác định tâm đường tròn ngoại tiếp đa giác.</p>
+          <p class="page-intro">Nhập độ dài các cạnh (và góc trong với đa giác từ 4 cạnh trở lên) để xác định điểm cách đều các đỉnh của đa giác.</p>
         </div>
       </section>
 
@@ -44,6 +44,8 @@
             <option value="3">3 cạnh · Tam giác</option>
             <option value="4">4 cạnh · Tứ giác</option>
             <option value="5">5 cạnh · Ngũ giác</option>
+            <option value="6">6 cạnh · Lục giác</option>
+            <option value="8">8 cạnh · Bát giác</option>
           </select>
 
           <div class="field-divider"></div>
@@ -51,7 +53,17 @@
             <span>ĐỘ DÀI CẠNH</span>
             <span class="unit-chip">m</span>
           </div>
-          <div id="sideInputsWrap"></div>
+          <div id="sideInputsWrap" class="measure-inputs"></div>
+
+          <div id="angleSection" class="d-none">
+            <div class="field-divider"></div>
+            <div class="side-input-heading">
+              <span>GÓC TRONG</span>
+              <span class="unit-chip">°</span>
+            </div>
+            <p id="angleHint" class="angle-hint"></p>
+            <div id="angleInputsWrap" class="measure-inputs"></div>
+          </div>
 
           <div class="action-row">
             <button id="calculateBtn" class="btn btn-primary" type="button">Tính toán <span aria-hidden="true">↗</span></button>
@@ -69,10 +81,13 @@
                 <p>Hình chiếu và hệ tọa độ</p>
               </div>
             </div>
+            <div class="visual-heading-actions">
+              <button id="expandCanvasBtn" class="canvas-expand-btn" type="button" aria-pressed="false">⤢ Phóng to</button>
+            </div>
           </div>
 
           <div class="canvas-frame">
-            <canvas id="polygonCanvas" width="720" height="420" aria-label="Bản vẽ đa giác và điểm cách đều"></canvas>
+            <canvas id="polygonCanvas" width="720" height="460" aria-label="Bản vẽ đa giác và điểm cách đều"></canvas>
           </div>
 
           <div id="sideListSection" class="edge-picker">
@@ -86,24 +101,6 @@
             <div id="sideList" class="list-group"></div>
           </div>
         </section>
-      </div>
-
-      <div id="summaryCard" class="summary-section d-none">
-        <div class="result-section-heading">
-          <span class="section-index">03</span>
-          <div>
-            <h2>Tổng quan kết quả</h2>
-            <p>Tóm tắt vị trí và khoảng cách</p>
-          </div>
-          <button id="toggleDetailsBtn" type="button" class="details-toggle" aria-expanded="false">
-            <span class="me-1">Chi tiết</span>
-            <span id="toggleDetailsIcon" aria-hidden="true">⌄</span>
-          </button>
-        </div>
-        <div id="summaryOverview" class="summary-overview"></div>
-        <div id="summaryDetails" class="summary-details d-none">
-          <div id="summaryDetailContent"></div>
-        </div>
       </div>
 
       <section id="resultCard" class="result-section d-none" aria-labelledby="resultHeading">
